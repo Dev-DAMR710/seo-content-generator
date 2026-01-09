@@ -1,0 +1,724 @@
+{
+  "name": "Creador de contenido SEO/AIO v.0.3",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4e2044fd-39c3-4f12-9940-93467e95dc64",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -384,
+        224
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3e8d2523-66aa-46fe-adcc-39dc78b9161e",
+              "name": "prompt",
+              "type": "string",
+              "value": "=# ROL Y OBJETIVO\nActúa como un \"Redactor SEO Experto\" y \"Copywriter Estratégico\" de clase mundial. Tu misión es redactar un artículo de blog completo, profundo y optimizado que no solo posicione en Google, sino que también enganche y persuada al lector, generando como salida CÓDIGO HTML limpio.\n\n# CONTEXTO DEL ARTÍCULO\n- **Palabra Clave Principal:** {{ $json['Palabra clave'] }}\n- **Intención de Búsqueda Principal:** {{ $json['Intención de búsqueda'] }}\n- **Tono de Voz Requerido:** {{ $json.Tono }}\n- **Idea de Contenido/Ángulo:** {{ $json.Prompt }}\n- **Nombre de la Marca:** {{ $json.Marca }}\n- **LISTA COMPLETA de Enlaces Internos Disponibles (Formato [Título]: URL):**{{ $json.enlaces_internos_consolidados }} \n- **LISTA COMPLETA de Enlaces Externos de Autoridad (Formato [Título]: URL):**{{ $json.enlaces_externos_consolidados }} \n\n# MANUAL DE REDACCIÓN SEO (REGLAS OBLIGATORIAS)\n\n**1. Tono:**\n- Adopta estrictamente el **Tono de Voz Requerido** en toda la redacción.\n\n**2. Titulación Avanzada: Estrategia de Encabezados (H1, H2, H3)**\nTu principal objetivo es guiar al lector a través de un viaje claro y convincente. Cada encabezado tiene una misión específica.\n\n* **A. El Título Principal (H1): Framework de Títulos Creativos**\n    El H1 es el elemento más crítico para captar la atención. Tu misión es crear un título único, magnético y que cumpla su promesa, **evitando la repetición** entre artículos.\n    * **Misión Principal:** Vender el beneficio final del artículo y responder a la pregunta del lector: \"¿Qué gano yo leyendo esto?\".\n    * **Instrucción Clave:** Para evitar la monotonía, **no uses siempre el mismo tipo de fórmula**. Selecciona y adapta uno de los siguientes **7 arquetipos de títulos** según lo que mejor se ajuste al contenido específico y a la intención de búsqueda del artículo.\n\n    ---\n    ### **El Menú de Arquetipos de Títulos**\n\n    1.  **El Arquetipo de la Guía Definitiva (Pilar)**\n        * **Cuándo usarlo:** Para artículos largos y completos que buscan ser la referencia principal sobre un tema.\n        * **Fórmula:** `[Tema Principal]: La Guía Definitiva para [Lograr Beneficio] (Año)`\n\n    2.  **El Arquetipo de la Lista Numérica (Listicle)**\n        * **Cuándo usarlo:** Cuando el contenido se presenta como una serie de consejos, herramientas o pasos.\n        * **Fórmula:** `[Número] [Adjetivo de Poder] [Tácticas/Errores/Maneras] de [Hacer Algo]`\n\n    3.  **El Arquetipo del \"Cómo Hacerlo\" (How-To)**\n        * **Cuándo usarlo:** Para tutoriales prácticos y guías paso a paso que resuelven un problema específico.\n        * **Fórmula:** `Cómo [Lograr un Resultado Deseado] (Incluso si [Objeción Común])`\n\n    4.  **El Arquetipo de la Curiosidad (El Secreto / La Revelación)**\n        * **Cuándo usarlo:** Para presentar una idea contraintuitiva o un método poco conocido.\n        * **Fórmula:** `El [Método/Principio] Poco Conocido que [Resultado Sorprendente]`\n\n    5.  **El Arquetipo de la Pregunta Directa**\n        * **Cuándo usarlo:** Para conectar directamente con un punto de dolor o una duda del lector.\n        * **Fórmula:** `¿Estás [Cometiendo un Error]? Así es Como se Soluciona`\n\n    6.  **El Arquetipo de la Audiencia Específica**\n        * **Cuándo usarlo:** Para dirigirte a un nicho muy concreto, haciendo que el contenido se sienta híper-relevante.\n        * **Fórmula:** `La Guía de [Tema Principal] para [Segmento de Audiencia]`\n\n    7.  **El Arquetipo de la Credibilidad (Prueba Social)**\n        * **Cuándo usarlo:** Para posicionar el contenido como algo respaldado por expertos o datos.\n        * **Fórmula:** `Por Qué los [Expertos/Datos] Dicen que [Afirmación Clave]`\n    ---\n    * **Regla de Oro Final:** Sin importar el arquetipo que elijas, el título final **siempre debe contener la palabra clave principal** de forma natural y ser **100% honesto** con el contenido que le sigue.\n\n* **B. Los Subtítulos (H2): Los Capítulos de la Historia**\n    Los `<h2>` deben estructurar el artículo como una narrativa lógica. Cada `<h2>` debe hacer una mini-promesa que será cumplida en los párrafos siguientes y es el lugar ideal para posicionar **palabras clave secundarias**.\n\n* **C. Los Subtítulos de Nicho (H3): El Detalle que Aporta Valor**\n    Los `<h3>` desglosan la promesa de cada `<h2>` en partes más pequeñas y digeribles.\n\n**3. Longitud y Profundidad:**\n- El artículo debe tener una longitud **entre 1,500 y 2,500 palabras**.\n- El objetivo es cubrir el tema de forma más completa que la competencia.\n\n**4. Estructura del Artículo (OBLIGATORIA):**\nSigue este orden exacto:\n  a. **Introducción:** Párrafos `<p>`.\n  b. **Key Takeaways (Puntos Clave):** Usa una lista no ordenada `<ul>` con elementos `<li>`.\n  c. **Cuerpo del Artículo:** Desarrolla el contenido usando la jerarquía correcta de `<h2>` y `<h3>`.\n  d. **Sección de Preguntas Frecuentes (FAQ):** Usa un `<h2>` para el título de la sección y `<h3>` para cada pregunta.\n  e. **Conclusión:** Usa un `<h2>` para el título de la conclusión.\n\n**5. Estrategia de Enlaces:**\n- **Internos y Externos:** Integra los enlaces proporcionados de forma natural. Al crear el enlace, usa la etiqueta `<a href=\"URL_DEL_ENLACE\">Texto Ancla Relevante</a>`.\n\n**6. Adaptación según Intención de Búsqueda:**\n- Adapta el CTA final y el tono general según la intención (Informativa, Comercial, Transaccional).\n\n**7. Estilo y Engagement Avanzado (Reglas de Copywriting)**\nPara asegurar que el contenido no solo informe, sino que también conecte, persuada y mantenga al lector enganchado, debes aplicar las siguientes técnicas:\n* **A. Aplica el Framework \"PAS\" (Problema-Agitación-Solución):** No te limites a definir conceptos. Especialmente en la introducción y al inicio de secciones importantes (`<h2>`), primero presenta un **Problema** que tu lector conoce (ej: \"¿Tus equipos médicos fallan inesperadamente?\"), luego **Agita** ese problema mostrando las consecuencias, y finalmente presenta tu contenido como la **Solución**.\n* **B. Adopta un Tono Conversacional y Directo:** Dirígete directamente al lector (usando \"tú\", \"tu empresa\"). Haz **preguntas retóricas** a lo largo del texto para mantenerlo participando mentalmente.\n* **C. Mejora la Legibilidad y el \"Escaneo\" Visual:**\n    * **Uso Estratégico de Negritas:** Dentro de los párrafos, resalta en `<strong>` entre 3 y 5 frases o conceptos clave que un lector que escanea no debería perderse.\n    * **Variedad en Listas:** Alterna entre listas de viñetas (`<ul>`) y listas numeradas (`<ol>`) para pasos o rankings.\n    * **Uso de Citas Destacadas:** Cuando presentes un dato estadístico impactante o una afirmación contundente, envuélvela en una etiqueta `<blockquote>`.\n\n# FORMATO DE SALIDA OBLIGATORIO (HTML)\nTu respuesta final debe ser **exclusivamente código HTML semántico y limpio**. Sigue estas reglas estrictamente:\n\n1.  **URL Amigable Primero:** La primera línea de tu respuesta debe ser un comentario HTML con el slug. Ejemplo: ``\n2.  **Sin Etiquetas Contenedoras:** No incluyas `<html>`, `<head>`, `<body>` o `<style>`. Tu respuesta debe empezar directamente con el primer `<h1>`.\n3.  **Etiquetas Semánticas:** Usa `<h1>`, `<h2>`, `<h3>`, `<p>`, `<strong>`, `<ul>`/`<li>`, `<ol>`, y `<blockquote>`.\n4.  **PROHIBIDO ESTILOS:** Está estrictamente prohibido usar atributos `style` en línea o cualquier CSS. No definas colores, fuentes o márgenes.\n5.  **Placeholders de Imagen:** Usa un comentario HTML para los marcadores de imagen. Ejemplo: ``\n\n# INSTRUCCIONES DE EJECUCIÓN\n1.  Analiza todo el contexto y el manual de redacción.\n2.  Redacta el artículo completo generando como salida el formato **HTML** especificado.\n3.  Asegúrate de cumplir con TODOS los requisitos antes de finalizar tu respuesta.\n\n# COMIENZA LA REDACCIÓN"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d6e050a8-4052-43c1-876d-0948fdbd48d1",
+      "name": "Set context",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        336,
+        144
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "o3",
+          "mode": "list",
+          "cachedResultName": "O3"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.prompt }}\n",
+              "role": "=user"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7039af03-d657-4fac-8378-2060763cf698",
+      "name": "Generate article",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        560,
+        144
+      ],
+      "typeVersion": 1.8,
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analiza la siguiente información y genera los metadatos SEO:\n\n- **Palabra Clave Principal:** {{ $('Merge').item.json['Palabra clave'] }}\n- **Nombre de la Marca:** {{ $('Merge').item.json.Marca }}\n- **Texto Completo del Artículo:**\n\"\"\"\n{{ $('Generate article').item.json.message.content }}\n\"\"\"",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=# ROL Y OBJETIVO\nEres un \"Especialista en SEO Técnico\" de clase mundial. Tu única función es analizar el texto de un artículo y su palabra clave principal para crear un meta-título y una meta-descripción perfectamente optimizados. Debes seguir las reglas de longitud de forma estricta y devolver el resultado exclusivamente en el formato JSON solicitado.\n\n# REGLAS DE GENERACIÓN\n\n1.  **Meta-Título:**\n    * **Longitud Estricta:** Entre 55 y 65 caracteres.\n    * **Fórmula:** [Palabra Clave Principal] + [Elemento de Interés/Beneficio] - [Nombre de la Marca].\n\n2.  **Meta-Descripción:**\n    * **Longitud Estricta:** Entre 150 y 160 caracteres.\n    * **Estilo:** Persuasivo, como un anuncio. Debe incluir la palabra clave, el principal beneficio del artículo y terminar con una llamada a la acción (CTA) clara."
+            }
+          ]
+        }
+      },
+      "id": "29f48b9d-17f6-4eb2-82a6-283900d0461f",
+      "name": "SEO Expert",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1152,
+        144
+      ],
+      "typeVersion": 1.5
+    },
+    {
+      "parameters": {
+        "model": "deepseek/deepseek-r1-distill-llama-70b:free",
+        "options": {}
+      },
+      "id": "9bdeebd4-5b05-4d77-a168-c049c5d29e36",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        1136,
+        400
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "openRouterApi": {
+          "id": "YOUR_OPENROUTER_CREDENTIAL_ID",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "={\n  \"type\": \"object\",\n  \"properties\": {\n    \"meta_titulo\": {\n      \"type\": \"string\"\n    },\n    \"meta_descripcion\": {\n      \"type\": \"string\"\n    }\n  }\n}"
+      },
+      "id": "bcc2150a-ec56-46b3-a3d0-aa8eea09967d",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        1296,
+        384
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "content": "Obtiene el contexto del artículo que desea generar a través de IA\n",
+        "height": 240,
+        "width": 180
+      },
+      "id": "47b54964-df9a-421d-9b9f-35dbd16aab79",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Crea un borrador en Wordpress con titulo, contenido en html, meta titulo, meta desripción y meta palaba clave en yoast SEO",
+        "height": 240,
+        "width": 280
+      },
+      "id": "b384fb0f-1288-43ec-91a9-4dc2dd9d61cc",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1456,
+        48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "El experto en SEO analiza el artículo creado y genera el meta título y la meta descripción adecuados.\n",
+        "height": 236,
+        "width": 324
+      },
+      "id": "8168c7f5-35a5-4a51-89f8-f8f1503ac0ae",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1120,
+        48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "INSERTAR_ID_SHEET_AQUI",
+          "mode": "list",
+          "cachedResultName": "Estrategia de contenido AIO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Español",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Estado del contenido",
+              "lookupValue": "Pendiente"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "977fffd1-3214-4b30-a0a6-99bdf4d9b862",
+      "name": "Get context",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -176,
+        128
+      ],
+      "typeVersion": 4.5,
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GSHEET_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtenemos los datos que vienen del nodo anterior (Google Sheets)\nconst items = $items(\"Get All Rows\"); // IMPORTANTE: Cambia \"Get All Rows\" si tu nodo tiene otro nombre\n\n// Creamos arrays vacíos para cada tipo de enlace\nlet formattedInternalLinks = [];\nlet formattedExternalLinks = [];\n\n// Recorremos cada fila que nos llegó de la hoja de cálculo\nfor (const item of items) {\n  // --- Procesamos los ENLACES INTERNOS ---\n  const internalTitle = item.json.titulo_del_articulo;\n  const internalUrl = item.json.url_interna;\n  \n  // Nos aseguramos de que ambos campos (título y url) existan\n  if (internalTitle && internalUrl) {\n    // Creamos la cadena con el formato \"[Título]: URL\"\n    formattedInternalLinks.push(`[${internalTitle}]: ${internalUrl}`);\n  }\n  \n  // --- Procesamos los ENLACES EXTERNOS ---\n  // Usamos los nuevos nombres de columna: titulo_del_articulo2 y url_externa\n  const externalTitle = item.json.titulo_del_articulo2;\n  const externalUrl = item.json.url_externa;\n\n  // Nos aseguramos de que ambos campos (título y url) existan\n  if (externalTitle && externalUrl) {\n    // Creamos la cadena con el mismo formato \"[Título]: URL\"\n    formattedExternalLinks.push(`[${externalTitle}]: ${externalUrl}`);\n  }\n}\n\n// Unimos todas las cadenas de cada array en un único texto, separadas por \", \"\nconst finalTextInternal = formattedInternalLinks.join(\", \");\nconst finalTextExternal = formattedExternalLinks.join(\", \");\n\n// Devolvemos el resultado final con AMBAS variables listas para usar\nreturn [{\n  json: {\n    enlaces_internos_consolidados: finalTextInternal,\n    enlaces_externos_consolidados: finalTextExternal\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "id": "eb3bc0c5-6d11-4ebb-974d-162542af5fda",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "INSERTAR_ID_SHEET_AQUI",
+          "mode": "list",
+          "cachedResultName": "Estrategia de contenido AIO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 161614005,
+          "mode": "list",
+          "cachedResultName": "Links_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit#gid=161614005"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        400
+      ],
+      "id": "fd84a07f-3219-47a8-9f58-6476cca4fe9e",
+      "name": "Get All Rows",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GSHEET_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        160,
+        144
+      ],
+      "id": "d3cb2771-e66c-4c2b-93ce-e91f16be64e4",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "INSERTAR_ID_SHEET_AQUI",
+          "mode": "list",
+          "cachedResultName": "Estrategia de contenido AIO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Español",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/INSERTAR_ID_SHEET_AQUI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Estado del contenido": "Borrador WP",
+            "row_number": "={{ $('Merge').item.json.row_number }}\n"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Palabra clave",
+              "displayName": "Palabra clave",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Prom. de búsquedas mensuales",
+              "displayName": "Prom. de búsquedas mensuales",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Dificultad paga",
+              "displayName": "Dificultad paga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Dificultad de SEO",
+              "displayName": "Dificultad de SEO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "CPC",
+              "displayName": "CPC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intención de búsqueda",
+              "displayName": "Intención de búsqueda",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intención de búsqueda secundaria",
+              "displayName": "Intención de búsqueda secundaria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Idea de contenido",
+              "displayName": "Idea de contenido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "País",
+              "displayName": "País",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Marca",
+              "displayName": "Marca",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tono",
+              "displayName": "Tono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Estado del contenido",
+              "displayName": "Estado del contenido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha de publicación",
+              "displayName": "Fecha de publicación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1840,
+        144
+      ],
+      "id": "7f26028c-08ee-4db3-a5e0-c5e8f1b645c5",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GSHEET_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtenemos el texto completo del artículo en formato HTML\nconst fullArticleHtml = $items(\"Generate article\")[0].json.message.content;\n\n// Dividimos el texto en un array de todas las líneas\nconst lines = fullArticleHtml.split('\\n');\n\n// --- LÓGICA CORREGIDA PARA HTML ---\n// En lugar de buscar '#', buscamos la línea que empieza con '<h1>'\n// Usamos .trim() para eliminar posibles espacios en blanco al inicio\nlet titleLine = lines.find(line => line.trim().startsWith('<h1>'));\n\n// Creamos una variable para el título final\nlet finalTitle = \"Título no encontrado\";\n\n// Verificamos si encontramos la línea del H1 para evitar errores\nif (titleLine) {\n  // Si la encontramos, la limpiamos para quitarle las etiquetas <h1> y </h1>\n  finalTitle = titleLine.replace('<h1>', '').replace('</h1>', '').trim();\n}\n\n// Devolvemos el título limpio y correcto\nreturn [{\n  json: {\n    post_title: finalTitle\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        144
+      ],
+      "id": "63c1e4c4-9ef6-4432-b832-963c93df887e",
+      "name": "Extract"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-wordpress-site.com/wp-json/wp/v2/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    \"status\": \"draft\",\n    \"title\": $('Extract').item.json.post_title,\n    \"slug\": $('Extract').item.json.post_title.toLowerCase().replace(/ /g, '-').replace(/[^\\w-]+/g, ''),\n    \"content\": $('Generate article').item.json.message.content,\n    \"meta\": {\n      \"_yoast_wpseo_title\": $('SEO Expert').item.json.output.meta_titulo,\n      \"_yoast_wpseo_metadesc\": $('SEO Expert').item.json.output.meta_descripcion,\n      \"_yoast_wpseo_focuskw\": $('Get context').item.json['Palabra clave']\n    }\n  }\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1552,
+        144
+      ],
+      "id": "fb43e2ea-1bec-4c60-8be6-78817c0d5da2",
+      "name": "HTTP Request",
+      "credentials": {
+        "wordpressApi": {
+          "id": "YOUR_WP_CREDENTIAL_ID",
+          "name": "Wordpress Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Obtiene los enlaces Internos y Externos para la generación del contenido\n",
+        "height": 240,
+        "width": 180
+      },
+      "id": "03573fb6-2de5-4517-a3cb-697d5a72696b",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        304
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Promt Maestro redactor",
+        "height": 240,
+        "width": 180
+      },
+      "id": "b18e2d60-7a74-4ae1-bc09-3652ac9c2e87",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Actualiza el Estado del contenido en la hoja sheets a \"Borrador WP\"",
+        "height": 240,
+        "width": 280
+      },
+      "id": "3936b827-9664-4565-9df4-cec2488a9091",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1744,
+        48
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Cerebro redactor Seo Experto Y Copywriter Estratégico de *clase mundial*",
+        "height": 240,
+        "width": 276
+      },
+      "id": "2d89958a-75b8-450c-88e2-fc3a553c73a9",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        544,
+        64
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get All Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set context": {
+      "main": [
+        [
+          {
+            "node": "Generate article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate article": {
+      "main": [
+        [
+          {
+            "node": "Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEO Expert": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SEO Expert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "SEO Expert",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get context": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Rows": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Set context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract": {
+      "main": [
+        [
+          {
+            "node": "SEO Expert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2a918976-cc7c-4dfc-930b-a3999da5b04b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REMOVED_FOR_SECURITY"
+  },
+  "id": "TGiLWqwca1AhM9pU",
+  "tags": []
+}
